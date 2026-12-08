@@ -1,0 +1,35 @@
+{
+  "scope": "historical deployment telemetry; no task-success labels",
+  "runs": [
+    {
+      "log": "sync-20261127_154430.json",
+      "source_sha256": "12e4878cb951ca5dfd56e8b8d43a0602f461e5b17398540dfdf204a5831a3dcf",
+      "target_span_s": 30.013400306008407,
+      "predictions": 46,
+      "executed_targets": 362,
+      "median_inference_latency_ms": 286.28745750756934,
+      "median_translation_tracking_error_mm": 1.1510369384046104,
+      "max_translation_tracking_error_mm": 2.293876201428056
+    },
+    {
+      "log": "sync-20261127_161158.json",
+      "source_sha256": "f7b00963c1e428baab2ce869da7d399954c7b5d19646c7940a89c20fd5c3da7c",
+      "target_span_s": 420.26142663598876,
+      "predictions": 631,
+      "executed_targets": 5048,
+      "median_inference_latency_ms": 287.45013001025654,
+      "median_translation_tracking_error_mm": 1.3881854604156147,
+      "max_translation_tracking_error_mm": 4.0178411599926935
+    },
+    {
+      "log": "sync-20261127_163028.json",
+      "source_sha256": "bb37936b341f01c7c8e3611d54887065be94c9a5331cff35e2763d12796fbec1",
+      "target_span_s": 684.903928544998,
+      "predictions": 2037,
+      "executed_targets": 16296,
+      "median_inference_latency_ms": 287.206820998108,
+      "median_translation_tracking_error_mm": 1.6488374110288555,
+      "max_translation_tracking_error_mm": 7.3819688737440625
+    }
+  ]
+}
