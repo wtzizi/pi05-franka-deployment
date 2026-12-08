@@ -110,11 +110,6 @@
     "export_sha256": "691a26323124daf9878fd11fcc9da15c3f07cf5f2dfe80f125c8b1800ad0d696"
   },
   {
-    "file": "docs/deployment-retrospective.md",
-    "source_sha256": "bb2115c07e4561447bf95674ae8114578063af0672a52bcbe9b5cf839404b756",
-    "export_sha256": "5c539eb86daab8a868243aff9c591ab57de3c69ae1b56a5eaf444483986683e5"
-  },
-  {
     "file": "docs/robot-interface.md",
     "source_sha256": "7468d7064e01b3275760aeb1bb01885fe1edb7a0175a77152337c56aa4a6f01f",
     "export_sha256": "0dafccf6621bca307c1229ece39e0d7d79fccded963286c7b3d24ee0e4802ee9"
