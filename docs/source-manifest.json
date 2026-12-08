@@ -1,0 +1,122 @@
+[
+  {
+    "file": "deployment/capture.py",
+    "source_sha256": "86788022ab548d4a9ef426868fe40ada3f5c2f1070f57c2f9add244e9c23dfbe",
+    "export_sha256": "86788022ab548d4a9ef426868fe40ada3f5c2f1070f57c2f9add244e9c23dfbe"
+  },
+  {
+    "file": "deployment/observation.py",
+    "source_sha256": "5546784286a0e022a36cb838d81557a71d909ced500479f385fa06ff25b14811",
+    "export_sha256": "5546784286a0e022a36cb838d81557a71d909ced500479f385fa06ff25b14811"
+  },
+  {
+    "file": "deployment/policy_runtime.py",
+    "source_sha256": "f1c749c6f5142985292f9e3d2a391ef5ad084cc643863a433b4335ffe5ab5ab6",
+    "export_sha256": "f1c749c6f5142985292f9e3d2a391ef5ad084cc643863a433b4335ffe5ab5ab6"
+  },
+  {
+    "file": "deployment/serve_policy.py",
+    "source_sha256": "73d63bba03490bbccf2b048bb49d6b038ba31af5ee7e9dfec9b0e905b21c6324",
+    "export_sha256": "73d63bba03490bbccf2b048bb49d6b038ba31af5ee7e9dfec9b0e905b21c6324"
+  },
+  {
+    "file": "deployment/run_sync_robot.py",
+    "source_sha256": "ff7d4f503d89ebdf4d99dd800cb46e490d826f3c9a70daa782c5c247b8a09dde",
+    "export_sha256": "51b0654e60729560319ce707682a21538ccdf8f6553193f086cdbf9f74326e0a"
+  },
+  {
+    "file": "deployment/timed_actions.py",
+    "source_sha256": "8d0cecd455d97ed3a93faddee10ba472e9b7d65e7e7d2fdd22204238f21a8456",
+    "export_sha256": "8d0cecd455d97ed3a93faddee10ba472e9b7d65e7e7d2fdd22204238f21a8456"
+  },
+  {
+    "file": "deployment/tool_frames.py",
+    "source_sha256": "908d17734aa5151ebcbb1a035b4d4637489439d85b49e5f1c60af05cc67fe8b6",
+    "export_sha256": "908d17734aa5151ebcbb1a035b4d4637489439d85b49e5f1c60af05cc67fe8b6"
+  },
+  {
+    "file": "deployment/pose_slew.py",
+    "source_sha256": "99d795979f12fcf735171fc902d012b1d6037cb3d1c767c908e963d7895cc8e4",
+    "export_sha256": "99d795979f12fcf735171fc902d012b1d6037cb3d1c767c908e963d7895cc8e4"
+  },
+  {
+    "file": "deployment/check_sync_bridge.py",
+    "source_sha256": "6d887a7bc7f872b2cc121cb052a96cb34855b8e0e9a4670acad5decd1a2d3f37",
+    "export_sha256": "6d887a7bc7f872b2cc121cb052a96cb34855b8e0e9a4670acad5decd1a2d3f37"
+  },
+  {
+    "file": "deployment/verify_scheduler.py",
+    "source_sha256": "f23d9ab6c251006c5cc80d0f816f618b6b4fc13bb4e7f120e11053a8bc3f7d6b",
+    "export_sha256": "f23d9ab6c251006c5cc80d0f816f618b6b4fc13bb4e7f120e11053a8bc3f7d6b"
+  },
+  {
+    "file": "training/vlm_expert_full_v2r1/adaptation.py",
+    "source_sha256": "463423c02f696237c8526bece4926c075bc8e49957d0f39c82dd9b5e1fb4d6d7",
+    "export_sha256": "463423c02f696237c8526bece4926c075bc8e49957d0f39c82dd9b5e1fb4d6d7"
+  },
+  {
+    "file": "training/vlm_expert_full_v2r1/train.py",
+    "source_sha256": "eecfed4bc694c1dc3b466f069eca9ed41da06feb21b5c39514333c00fdc548ca",
+    "export_sha256": "eecfed4bc694c1dc3b466f069eca9ed41da06feb21b5c39514333c00fdc548ca"
+  },
+  {
+    "file": "training/vlm_expert_full_v2r1/full_runtime.py",
+    "source_sha256": "98adf53dcf3be0396b013e8742e5127c2ebd5b0cdd9439f6b0c591fa14599cdb",
+    "export_sha256": "98adf53dcf3be0396b013e8742e5127c2ebd5b0cdd9439f6b0c591fa14599cdb"
+  },
+  {
+    "file": "training/vlm_expert_full_v2r1/full_state.py",
+    "source_sha256": "6ddc9dd360ce3da2eeb56813dde99be64dcc5e887052b9d9b8cd44c05ba8f17e",
+    "export_sha256": "6ddc9dd360ce3da2eeb56813dde99be64dcc5e887052b9d9b8cd44c05ba8f17e"
+  },
+  {
+    "file": "training/vlm_expert_full_v2r1/full_management.py",
+    "source_sha256": "40ef739834c93f7afad3c6df7db2ca2a2aac858956ccfc930df3c28b9c584104",
+    "export_sha256": "40ef739834c93f7afad3c6df7db2ca2a2aac858956ccfc930df3c28b9c584104"
+  },
+  {
+    "file": "training/vlm_expert_full_v2r1/evaluate.py",
+    "source_sha256": "31fe45830e8f691a10cb0c218abd54ff2ccca0d866ea9e4547ef349ccc37aadd",
+    "export_sha256": "31fe45830e8f691a10cb0c218abd54ff2ccca0d866ea9e4547ef349ccc37aadd"
+  },
+  {
+    "file": "training/vlm_expert_full_v2r1/test_scope.py",
+    "source_sha256": "8c3de595f53ac6708dedef3875955d96552d22efee3e35ba5dd7509c1c06d8c8",
+    "export_sha256": "8c3de595f53ac6708dedef3875955d96552d22efee3e35ba5dd7509c1c06d8c8"
+  },
+  {
+    "file": "training/history_experiment/features.py",
+    "source_sha256": "5b76b8bca7426f3c5135ea3e8d7e9eaf59afd0e903d6ef49cc5bc63bd41a2caf",
+    "export_sha256": "5b76b8bca7426f3c5135ea3e8d7e9eaf59afd0e903d6ef49cc5bc63bd41a2caf"
+  },
+  {
+    "file": "training/history_experiment/hist_runtime.py",
+    "source_sha256": "fd928e5878ab0de933c9fd86a91a11a3424c50cf8938a36aa01bcdcded0de0a0",
+    "export_sha256": "fd928e5878ab0de933c9fd86a91a11a3424c50cf8938a36aa01bcdcded0de0a0"
+  },
+  {
+    "file": "training/franka_training/lora.py",
+    "source_sha256": "ba53827913fa29a4dbc17e4877daec14cd25f57a19982639c2b11d7b5d5e8009",
+    "export_sha256": "ba53827913fa29a4dbc17e4877daec14cd25f57a19982639c2b11d7b5d5e8009"
+  },
+  {
+    "file": "training/franka_training/model.py",
+    "source_sha256": "958051cfa132dcc7f544b17560484ba0301cf80547d31712092b40062d06c766",
+    "export_sha256": "958051cfa132dcc7f544b17560484ba0301cf80547d31712092b40062d06c766"
+  },
+  {
+    "file": "training/data_adapter/core.py",
+    "source_sha256": "691a26323124daf9878fd11fcc9da15c3f07cf5f2dfe80f125c8b1800ad0d696",
+    "export_sha256": "691a26323124daf9878fd11fcc9da15c3f07cf5f2dfe80f125c8b1800ad0d696"
+  },
+  {
+    "file": "docs/deployment-retrospective.md",
+    "source_sha256": "bb2115c07e4561447bf95674ae8114578063af0672a52bcbe9b5cf839404b756",
+    "export_sha256": "5c539eb86daab8a868243aff9c591ab57de3c69ae1b56a5eaf444483986683e5"
+  },
+  {
+    "file": "docs/robot-interface.md",
+    "source_sha256": "7468d7064e01b3275760aeb1bb01885fe1edb7a0175a77152337c56aa4a6f01f",
+    "export_sha256": "0dafccf6621bca307c1229ece39e0d7d79fccded963286c7b3d24ee0e4802ee9"
+  }
+]
