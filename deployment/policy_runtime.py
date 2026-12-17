@@ -5,7 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 import numpy as np
-from observation import state17
+from .observation import state17
 
 STEP = "experiments/vlm_lora_expert_full_b8_v2r1/run/step_00011400"
 WEIGHT_SHA = "a46b004dd818d5f85d939215213b7cea5d97c7628aa355d71d7413054b015ba1"

@@ -11,3 +11,10 @@ logs/
 checkpoints/
 datasets/
 .venv/
+
+!evaluation/data/openloop.npz
+training/data_adapter/vendor/
+training/franka_training/transformers_overlay/
+assets/
+training/data_adapter/output/
+*.partial/

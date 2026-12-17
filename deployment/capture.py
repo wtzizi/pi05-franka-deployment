@@ -10,8 +10,15 @@ from rclpy.executors import MultiThreadedExecutor
 from reactive_diffusion_policy.real_world.model_deployment.observation_node import (
     GRIPPER_TOPIC, TCP_TOPIC, PolicyObservationNode,
 )
-from observation import state17
-from tool_frames import current_to_training
+# Support both python -m deployment.<name> and direct script execution.
+if not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "deployment"
+
+from .observation import state17
+from .tool_frames import current_to_training
 from reactive_diffusion_policy.real_world.model_deployment.observation import state10_from_pose_gripper
 
 

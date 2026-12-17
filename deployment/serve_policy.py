@@ -6,7 +6,14 @@ import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import numpy as np
-from policy_runtime import LocalPolicy
+# Support both python -m deployment.<name> and direct script execution.
+if not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "deployment"
+
+from .policy_runtime import LocalPolicy
 
 def main():
     parser = argparse.ArgumentParser()

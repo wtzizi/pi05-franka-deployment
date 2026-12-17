@@ -1,0 +1,4 @@
+# CPU replay, scheduling and bridge tests. Training additionally requires PyTorch and OpenPI.
+numpy>=1.23
+scipy>=1.10
+requests>=2.28

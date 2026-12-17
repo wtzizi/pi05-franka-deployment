@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import math
 import numpy as np
 from scipy.spatial.transform import Rotation
-from observation import rotation
+from .observation import rotation
 
 FPS = 24.0
 
@@ -31,6 +31,16 @@ def absolute_targets(state17, actions, observation_time):
                                    np.r_[position, xyzw[3], xyzw[:3]],
                                    bool(action[6] >= .5)))
     return targets
+
+def select_chunk(decoded, now, size, *, overlap):
+    """Decode all deltas first. A later absolute goal still includes the skipped prefix."""
+    start = 0
+    if overlap:
+        start = sum(item.deadline <= now + 1e-8 for item in decoded)
+    if start == len(decoded):
+        raise RuntimeError("prediction horizon expired; old actions discarded")
+    return start, decoded[start:start + size]
+
 
 class TimedActionQueue:
     def __init__(self, max_join_m=.005, max_join_rad=.05):
@@ -70,6 +80,6 @@ class TimedActionQueue:
 
 def controller_targets(state17, actions, observation_time):
     """Decode in the training frame, then map every absolute target to active TCP."""
-    from tool_frames import training_to_current
+    from .tool_frames import training_to_current
     return [TimedTarget(t.deadline, training_to_current(t.pose), t.gripper_open)
             for t in absolute_targets(state17, actions, observation_time)]

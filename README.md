@@ -1,65 +1,56 @@
-# π0.5 训练与 Franka FR3 真机部署
+# π0.5 × Franka · 语言指令驱动的抽屉收纳
 
-本项目展示从 π0.5 参数高效适配到真实机器人模型接入的关键工程代码。代码来自实际训练项目及真机部署备份，按训练到部署的链路组织；它是代码与工程经验展示，不是开箱即用的完整训练或机器人控制发行包。
+给出「把笔放进抽屉」或「把胶带放进抽屉」的指令，同一个 π0.5 策略根据全局相机、腕部相机和机械臂状态，依次完成开抽屉、抓取、放入和关抽屉。
 
-## 抽屉收纳任务
+[![Franka 打开抽屉、抓取红笔、放入并关上抽屉的加速预览](docs/media/drawer-pen.gif)](docs/media/drawer-pen.mp4)
 
-本项目面向桌面物品的抽屉收纳：机器人根据自然语言指令，依次打开抽屉、抓取胶带或笔、放入并释放物品，再关闭抽屉。两个物品任务使用同一模型，由文本提示区分。
+**[查看 83 秒真机视频 · 红笔任务](docs/media/drawer-pen.mp4)**　·　[复算开环结果](#离线复现)　·　[训练与部署](docs/workflow.md)　·　[评测明细](docs/evaluation.md)
 
-[任务定义与评测指标](docs/evaluation.md)介绍任务阶段、日志统计和评测方法。公开结果聚焦已有日志支持的推理延迟与运动跟踪指标。
+## 从示教到真机执行
 
-## 建议阅读顺序
+| 环节 | 实现 | 关键代码 |
+| --- | --- | --- |
+| 数据处理 | 68 条示教按回合划分。每个样本检查连续 16 步动作和 17 个观测端点，过滤无效帧、时间填充和未知夹爪标签。 | [窗口过滤](training/data_adapter/core.py) · [标签构造](training/binary_training_v1/labels.py) |
+| 状态建模 | 在当前位姿和夹爪宽度之外，加入过去一帧的平移、相对旋转和宽度变化，让策略区分接近与离开物体的运动。 | [训练特征](training/history_experiment/features.py) · [部署输入](deployment/observation.py) |
+| 模型微调 | 冻结视觉编码器和语言底座，在语言层的 126 个线性层上注入 rank 16 LoRA。全量训练动作专家主干、动作投影和时间 MLP。 | [参数选择](training/vlm_expert_full_v2r1/adaptation.py) · [训练循环](training/vlm_expert_full_v2r1/train.py) |
+| 真机执行 | 将 16 × 7 的动作块依次还原成绝对位姿，转换工具坐标系，再按 24 Hz 调度。预取模式先累积所有增量，再跳过已过期的目标。 | [动作解码](deployment/timed_actions.py) · [TCP 转换](deployment/tool_frames.py) · [控制循环](deployment/run_sync_robot.py) |
 
-1. `training/vlm_expert_full_v2r1/adaptation.py`：VLM 语言层 LoRA 与动作专家全量训练的参数选择、冻结检查及权重恢复。
-2. `training/vlm_expert_full_v2r1/train.py`：训练合约、固定验证集、学习率、checkpoint 与恢复一致性。
-3. `deployment/observation.py` 与 `training/history_experiment/features.py`：历史信息和 17 维状态的构造。
-4. `deployment/policy_runtime.py`：基础权重和微调参数共同恢复，复用训练变换与归一化统计，输出检查。
-5. `deployment/timed_actions.py`、`tool_frames.py`：动作增量到绝对位姿、训练工具与当前工具的坐标变换。
-6. `deployment/run_sync_robot.py` 与 `pose_slew.py`：新鲜观测、动作块调度、平滑参考、控制租约和失败释放。
-7. [工作流程](docs/workflow.md)：从训练适配到抽屉收纳模型接入的完整链路。
+## 两个实验发现
 
-## 训练部分
+**加入历史信息，末端轨迹更准，夹爪宽度误差却增大了。** 在相同的 2,000 步训练预算和 190 个配对窗口上，10 维状态换成 17 维状态后，末端位置 RMSE 从 9.54 降至 8.61 mm，夹爪宽度 MAE 从 3.53 升至 3.99 mm。后续版本将夹爪目标改为「闭合保持」和「张开」两种模式，标签依据实测反馈事件生成。训练日程也有变化，两个版本的差异不能单独归因于标签。
 
-选取版本为 `vlm_expert_full_v2r1`。代码约束单 GPU、物理 batch size 8、梯度累积 1、动作 horizon 16、有效动作维度 7。训练脚本的计划步数不能用来证明实际完成的步数。
+**夹爪最容易在切换时出错。** 对 step 11400 的 186 个固定验证窗口逐步回放，178 个窗口内夹爪始终保持同一状态。单看整体准确率会高估策略在抓取和释放时的表现。
 
-适配策略为冻结视觉部分，在 VLM 语言模型的注意力和 MLP 线性层注入 rank=16、alpha=16 的 LoRA，并训练动作专家、动作投影及时间 MLP。代码断言语言层目标数量为 126，检查参数冻结状态，使用 FP32 可训练参数和 BF16 autocast。
+| 验证窗口 | 数量 | 位置 RMSE ↓ | 第 16 步位置误差 ↓ | 夹爪逐步准确率 ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| 全部 | 186 | **6.174 mm** | 10.470 mm | **98.79%** |
+| 笔 | 91 | 6.095 mm | 10.226 mm | 98.83% |
+| 胶带 | 95 | 6.250 mm | 10.703 mm | 98.75% |
+| 保持 | 178 | 6.328 mm | 10.728 mm | 99.72% |
+| 切换 | 8 | 2.759 mm | 4.717 mm | **78.125%** |
 
-恢复时检查基础权重、归一化统计和数据合约的 SHA256；保存参数清单和代码摘要，减少训练与部署配置漂移。部署代码固定使用 step 11400 的微调权重；本仓库不含基础权重、微调权重、训练数据或完整训练日志。
+以上是开环验证结果。真机视频展示一个回合，三段[实机日志](docs/evaluation.md)的推理延迟中位数在 286–288 ms 之间。完整任务成功率需要按独立回合统计。
 
-## 与已训练模型的对应关系
+## 离线复现
 
-部署入口固定加载 `vlm_lora_expert_full_b8_v2r1/run/step_00011400`，并检查微调权重 SHA256。已将本仓库 12 个训练源码的原始摘要与该 checkpoint 的 `assets/code_snapshot.json` 逐一核对，全部一致；公开副本做过路径和设备信息脱敏。
+在项目根目录用 Python 3.10 或 3.11 运行。回放读取仓库内的[预测和参考轨迹](evaluation/data/openloop.npz)，只需要 CPU，无需模型权重、ROS 或机械臂。
 
-上传的是这一版本的训练、恢复和部署源码，不包含已训练的参数文件。加载模型仍需基础权重、step 11400 微调权重及对应 assets；仓库为核心源码整理，尚未包含完整复现依赖。
-
-## 真机部分
-
-硬件记录为 Franka FR3、Robotiq 2F-85、全局与腕部 RealSense 相机。模型读取双图、任务文本以及两帧构造的 17 维状态，输出 16×7 动作。
-
-```text
-双相机 + 实测状态 + 任务文本
-  → 训练一致的变换 / π0.5 推理 / 反归一化
-  → 顺序动作解码 / TCP 转换 / 目标平滑与调度
-  → 复用的 ModelRobotClient / HTTP / OSC / RT Deoxys
-  → Franka FR3
+```bash
+python -m pip install -r requirements.txt
+python -m evaluation.replay
+python -m deployment.verify_scheduler
+python -m unittest discover -s tests -v
+python -m deployment.check_sync_bridge
 ```
 
-本项目展示模型接入与调度层。底层遥操、OSC 和 RT 控制栈为既有依赖，不属于本选集新增实现。
+- [开环回放](evaluation/replay.py)先用参考动作重建实测相对轨迹，检查增量定义和旋转乘法顺序，再计算预测误差。
+- [调度仿真](deployment/verify_scheduler.py)模拟 320 ms 固定延迟，核对恒速轨迹的 111 个目标，首个目标之后没有缺失时隙。
+- [控制接口测试](deployment/check_sync_bridge.py)用内存中的机器人和推理服务替身覆盖同步执行、预取和推理异常时的控制权释放。
 
-已实现双相机与状态观测、模型推理、目标生成和真实运动链路。[指标说明](docs/evaluation.md)区分部署遥测与完整收纳任务评测；本文公开的数值为部署遥测结果。
+另装 PyTorch 后，运行 `python training/vlm_expert_full_v2r1/test_scope.py` 检查 LoRA 梯度、参数冻结范围和权重恢复。
 
-## 代码边界与运行条件
+## 代码与依赖
 
-- `training/` 是精选源码，保留原模块结构；缺少完整数据管线、第三方 vendor、配置和实验资产，不提供一条命令复现训练的承诺。
-- `deployment/` 需要 OpenPI、训练项目完整运行时、ROS/相机观测节点，以及已有机器人客户端和控制服务。`policy_runtime.py` 中的 checkpoint 路径对应原运行时目录布局。
-- 网络地址已替换为文档示例地址，机器目录和相机序列号已脱敏；不能直接用于真机连接。未包含自动启动机器人运动的脚本。
-- 当前 `run_sync_robot.py` 支持同步和可选推理预取。代码默认平移速度 20 mm/s、加速度 40 mm/s²，`duration=0` 表示持续到终止信号；不要套用早期说明中的 10 mm/s 或 60 秒上限。
-- `check_sync_bridge.py` 是原项目离线回归脚本，仍需机器人客户端模块才能导入；收录不代表已在本环境执行通过。
+[训练配置](training/vlm_expert_full_v2r1/config.example.json) · [实验记录](evaluation/data/experiments.json) · [接口记录](docs/robot-interface.md) · [源码摘要](docs/source-manifest.json)
 
-[技术概览](docs/technical-overview.md) · [原接口说明（脱敏）](docs/robot-interface.md) · [导出来源摘要](docs/source-manifest.json)
-
-## 来源与归属
-
-本项目源码整理自实际训练与部署备份。代码版本已与 step 11400 的源码快照核对。源文件和导出文件 SHA256 记录在 manifest 中；导出修改限于目录、网络地址和设备标识脱敏。
-
-第三方模型、OpenPI、LeRobot、Deoxys 与既有遥操代码的权利和许可归各自权利人。本选集未打包它们，也未为来源尚待确认的代码添加新的开源许可证。
+训练基于 [OpenPI](https://github.com/Physical-Intelligence/openpi) 和 [LeRobot](https://github.com/huggingface/lerobot)。真机端使用 Franka FR3、Robotiq 2F-85 和双视角相机，通过已有的 ROS、OSC 和 Deoxys 控制服务执行。仓库提供训练与部署代码、脱敏回放数据和演示视频。完整训练和实机运行所需的示教数据、模型权重、设备配置与底层服务由运行环境提供。

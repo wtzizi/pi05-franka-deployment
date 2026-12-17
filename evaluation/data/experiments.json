@@ -1,0 +1,551 @@
+{
+  "history_pilot": {
+    "status": "PAIRED_PILOT_ANALYSIS",
+    "checkpoint_step": "step_00002000",
+    "windows": 190,
+    "metrics": {
+      "first_position_error_m": {
+        "state10_mean": 0.0009622649255974119,
+        "state17_mean": 0.0007920253208445329,
+        "change": -0.00017023960475287905,
+        "episode_paired_bootstrap_95ci": [
+          -0.00021226107570297494,
+          -0.0001256795159597069
+        ],
+        "episodes_improved": 10,
+        "by_episode": [
+          {
+            "episode": "wt_data_011",
+            "state10": 0.0012651833245710866,
+            "state17": 0.0010070284531563214,
+            "change": -0.00025815487141476524
+          },
+          {
+            "episode": "wt_data_015",
+            "state10": 0.000953821293859172,
+            "state17": 0.000789169092724152,
+            "change": -0.00016465220113502004
+          },
+          {
+            "episode": "wt_data_016",
+            "state10": 0.0010167793870883997,
+            "state17": 0.0008625610385232924,
+            "change": -0.00015421834856510735
+          },
+          {
+            "episode": "wt_data_017",
+            "state10": 0.0009481575649328771,
+            "state17": 0.0009089492216482638,
+            "change": -3.9208343284613295e-05
+          },
+          {
+            "episode": "wt_data_018",
+            "state10": 0.0009249492407349136,
+            "state17": 0.0006744339290986687,
+            "change": -0.0002505153116362449
+          },
+          {
+            "episode": "wt_data_030",
+            "state10": 0.0006212880762042515,
+            "state17": 0.0004884748850842872,
+            "change": -0.00013281319111996422
+          },
+          {
+            "episode": "wt_data_032",
+            "state10": 0.0009155194115172509,
+            "state17": 0.0006455344092163919,
+            "change": -0.000269985002300859
+          },
+          {
+            "episode": "wt_data_042",
+            "state10": 0.001071650960890375,
+            "state17": 0.0009262825151914141,
+            "change": -0.00014536844569896091
+          },
+          {
+            "episode": "wt_data_043",
+            "state10": 0.000949213982926338,
+            "state17": 0.000778087402756608,
+            "change": -0.00017112658016973004
+          },
+          {
+            "episode": "wt_data_044",
+            "state10": 0.0009560860132494549,
+            "state17": 0.0008397322610459293,
+            "change": -0.00011635375220352562
+          }
+        ]
+      },
+      "first_width_error_m": {
+        "state10_mean": 0.0010038703235531064,
+        "state17_mean": 0.0020683471710046973,
+        "change": 0.001064476847451591,
+        "episode_paired_bootstrap_95ci": [
+          0.0006736969492458965,
+          0.0014964038479321152
+        ],
+        "episodes_improved": 1,
+        "by_episode": [
+          {
+            "episode": "wt_data_011",
+            "state10": 0.0009736661494550422,
+            "state17": 0.0016508599555379573,
+            "change": 0.0006771938060829151
+          },
+          {
+            "episode": "wt_data_015",
+            "state10": 0.0006826683776165756,
+            "state17": 0.00314907809266335,
+            "change": 0.0024664097150467745
+          },
+          {
+            "episode": "wt_data_016",
+            "state10": 0.00043222642931707686,
+            "state17": 0.001434431850264798,
+            "change": 0.001002205420947721
+          },
+          {
+            "episode": "wt_data_017",
+            "state10": 0.0007628142696816325,
+            "state17": 0.0019035071566859008,
+            "change": 0.0011406928870042682
+          },
+          {
+            "episode": "wt_data_018",
+            "state10": 0.0007869215538794428,
+            "state17": 0.001576341398866846,
+            "change": 0.0007894198449874032
+          },
+          {
+            "episode": "wt_data_030",
+            "state10": 0.0009033906144030685,
+            "state17": 0.001644141544843957,
+            "change": 0.0007407509304408886
+          },
+          {
+            "episode": "wt_data_032",
+            "state10": 0.000743329652103756,
+            "state17": 0.0013894025251625685,
+            "change": 0.0006460728730588125
+          },
+          {
+            "episode": "wt_data_042",
+            "state10": 0.0005460004517850899,
+            "state17": 0.0024395555752827233,
+            "change": 0.0018935551234976335
+          },
+          {
+            "episode": "wt_data_043",
+            "state10": 0.0035752392735802926,
+            "state17": 0.0034805123808148517,
+            "change": -9.472689276544084e-05
+          },
+          {
+            "episode": "wt_data_044",
+            "state10": 0.0006324464637090863,
+            "state17": 0.002015641229924023,
+            "change": 0.0013831947662149365
+          }
+        ]
+      },
+      "tcp_position_rmse_m": {
+        "state10_mean": 0.00953547581029929,
+        "state17_mean": 0.00861308808513243,
+        "change": -0.0009223877251668594,
+        "episode_paired_bootstrap_95ci": [
+          -0.0011597437059141407,
+          -0.0006805384929930988
+        ],
+        "episodes_improved": 10,
+        "by_episode": [
+          {
+            "episode": "wt_data_011",
+            "state10": 0.010666561972571797,
+            "state17": 0.010493207418976297,
+            "change": -0.00017335455359549987
+          },
+          {
+            "episode": "wt_data_015",
+            "state10": 0.009761133575833742,
+            "state17": 0.008411695380171287,
+            "change": -0.0013494381956624547
+          },
+          {
+            "episode": "wt_data_016",
+            "state10": 0.009925353981018509,
+            "state17": 0.008859484372893842,
+            "change": -0.0010658696081246675
+          },
+          {
+            "episode": "wt_data_017",
+            "state10": 0.009113265619098938,
+            "state17": 0.008432008291291876,
+            "change": -0.0006812573278070621
+          },
+          {
+            "episode": "wt_data_018",
+            "state10": 0.00857315337784362,
+            "state17": 0.00754395341342039,
+            "change": -0.0010291999644232294
+          },
+          {
+            "episode": "wt_data_030",
+            "state10": 0.009176312261047773,
+            "state17": 0.008665172094961884,
+            "change": -0.0005111401660858883
+          },
+          {
+            "episode": "wt_data_032",
+            "state10": 0.008030521282437206,
+            "state17": 0.00690702011857109,
+            "change": -0.0011235011638661158
+          },
+          {
+            "episode": "wt_data_042",
+            "state10": 0.010610464105533474,
+            "state17": 0.009407237649299486,
+            "change": -0.001203226456233988
+          },
+          {
+            "episode": "wt_data_043",
+            "state10": 0.008377898487205099,
+            "state17": 0.007740885521814383,
+            "change": -0.0006370129653907163
+          },
+          {
+            "episode": "wt_data_044",
+            "state10": 0.011120093440402726,
+            "state17": 0.009670216589923755,
+            "change": -0.0014498768504789712
+          }
+        ]
+      },
+      "tcp_rotation_mean_rad": {
+        "state10_mean": 0.027454728165186886,
+        "state17_mean": 0.022144667447935584,
+        "change": -0.005310060717251303,
+        "episode_paired_bootstrap_95ci": [
+          -0.00634034027820927,
+          -0.00434159557125461
+        ],
+        "episodes_improved": 10,
+        "by_episode": [
+          {
+            "episode": "wt_data_011",
+            "state10": 0.03783875961846864,
+            "state17": 0.032504065884267075,
+            "change": -0.005334693734201562
+          },
+          {
+            "episode": "wt_data_015",
+            "state10": 0.025994547542276824,
+            "state17": 0.021457376526461593,
+            "change": -0.004537171015815231
+          },
+          {
+            "episode": "wt_data_016",
+            "state10": 0.025042468776164718,
+            "state17": 0.019593232487132108,
+            "change": -0.00544923628903261
+          },
+          {
+            "episode": "wt_data_017",
+            "state10": 0.022481871500370315,
+            "state17": 0.020177911245484337,
+            "change": -0.0023039602548859776
+          },
+          {
+            "episode": "wt_data_018",
+            "state10": 0.026379375884416155,
+            "state17": 0.02075207342415849,
+            "change": -0.005627302460257666
+          },
+          {
+            "episode": "wt_data_030",
+            "state10": 0.028595154423135205,
+            "state17": 0.02411828448804369,
+            "change": -0.004476869935091516
+          },
+          {
+            "episode": "wt_data_032",
+            "state10": 0.02524823230891099,
+            "state17": 0.017432283125401942,
+            "change": -0.007815949183509047
+          },
+          {
+            "episode": "wt_data_042",
+            "state10": 0.027001446954052644,
+            "state17": 0.02252473437991238,
+            "change": -0.004476712574140264
+          },
+          {
+            "episode": "wt_data_043",
+            "state10": 0.025391816387976468,
+            "state17": 0.020479483970502716,
+            "change": -0.004912332417473752
+          },
+          {
+            "episode": "wt_data_044",
+            "state10": 0.030573608256096906,
+            "state17": 0.022407228947991503,
+            "change": -0.008166379308105404
+          }
+        ]
+      },
+      "gripper_mae_m": {
+        "state10_mean": 0.003533564165994779,
+        "state17_mean": 0.003992924901966151,
+        "change": 0.0004593607359713729,
+        "episode_paired_bootstrap_95ci": [
+          -3.4427796017842016e-05,
+          0.000985231464187443
+        ],
+        "episodes_improved": 3,
+        "by_episode": [
+          {
+            "episode": "wt_data_011",
+            "state10": 0.004156754881170628,
+            "state17": 0.004722185698718968,
+            "change": 0.0005654308175483402
+          },
+          {
+            "episode": "wt_data_015",
+            "state10": 0.003308974555934131,
+            "state17": 0.005395245403985975,
+            "change": 0.002086270848051844
+          },
+          {
+            "episode": "wt_data_016",
+            "state10": 0.002920762139975139,
+            "state17": 0.003609736369185821,
+            "change": 0.0006889742292106819
+          },
+          {
+            "episode": "wt_data_017",
+            "state10": 0.003909401195818244,
+            "state17": 0.0030504763648035145,
+            "change": -0.0008589248310147297
+          },
+          {
+            "episode": "wt_data_018",
+            "state10": 0.003371483143195794,
+            "state17": 0.003528565185437272,
+            "change": 0.0001570820422414779
+          },
+          {
+            "episode": "wt_data_030",
+            "state10": 0.0036035896278834704,
+            "state17": 0.003500196640070493,
+            "change": -0.00010339298781297758
+          },
+          {
+            "episode": "wt_data_032",
+            "state10": 0.0037116554898934066,
+            "state17": 0.004384001011688079,
+            "change": 0.0006723455217946721
+          },
+          {
+            "episode": "wt_data_042",
+            "state10": 0.0032149621784669916,
+            "state17": 0.004726076658811856,
+            "change": 0.0015111144803448642
+          },
+          {
+            "episode": "wt_data_043",
+            "state10": 0.0038751620056503297,
+            "state17": 0.00421007667365533,
+            "change": 0.00033491466800500067
+          },
+          {
+            "episode": "wt_data_044",
+            "state10": 0.0032628964419596563,
+            "state17": 0.0028026890133042107,
+            "change": -0.0004602074286554456
+          }
+        ]
+      }
+    },
+    "caveat": "Pilot at equal training steps; matched sparse windows are not full-episode event timing or real robot success. Inspect transition and motion strata before choosing next factor."
+  },
+  "parameters": {
+    "frozen": 3186659056,
+    "full_action": 430098464,
+    "vlm_lora": 19611648
+  },
+  "windows": {
+    "train": 104984,
+    "validation": 24157
+  },
+  "shortlist": [
+    {
+      "step": 9900,
+      "checkpoint": "step_00009900",
+      "validation_loss_7d": 0.09117171704307228,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 13200,
+      "checkpoint": "step_00013200",
+      "validation_loss_7d": 0.09267143550815851,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 8400,
+      "checkpoint": "step_00008400",
+      "validation_loss_7d": 0.09272865213576444,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 10200,
+      "checkpoint": "step_00010200",
+      "validation_loss_7d": 0.09273319901467891,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 9600,
+      "checkpoint": "step_00009600",
+      "validation_loss_7d": 0.09407929326463942,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 11400,
+      "checkpoint": "step_00011400",
+      "validation_loss_7d": 0.09417456507110739,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 12900,
+      "checkpoint": "step_00012900",
+      "validation_loss_7d": 0.09464535031402584,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 11700,
+      "checkpoint": "step_00011700",
+      "validation_loss_7d": 0.09466270400681884,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 14400,
+      "checkpoint": "step_00014400",
+      "validation_loss_7d": 0.09490641926541069,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    },
+    {
+      "step": 7500,
+      "checkpoint": "step_00007500",
+      "validation_loss_7d": 0.09504259807328062,
+      "selection_basis": "fixed186 validation; lower is better; full validation pending",
+      "available": true
+    }
+  ],
+  "validation": [
+    {
+      "checkpoint": "step_00011400",
+      "mean_loss_7d": 0.08003591594821079,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00009900",
+      "mean_loss_7d": 0.08004916521530947,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00008400",
+      "mean_loss_7d": 0.08016813159913962,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00009600",
+      "mean_loss_7d": 0.08070366746316424,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00010200",
+      "mean_loss_7d": 0.08074066375572035,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00007500",
+      "mean_loss_7d": 0.08103451630377567,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00011700",
+      "mean_loss_7d": 0.0812723845724057,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00013200",
+      "mean_loss_7d": 0.0814418781089077,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00012900",
+      "mean_loss_7d": 0.08171553286235322,
+      "windows": 24157
+    },
+    {
+      "checkpoint": "step_00014400",
+      "mean_loss_7d": 0.08179431060380013,
+      "windows": 24157
+    }
+  ],
+  "selected": {
+    "checkpoint": "step_00011400",
+    "mean_loss_7d": 0.08003591594821079,
+    "windows": 24157,
+    "checkpoint_sha256": "a46b004dd818d5f85d939215213b7cea5d97c7628aa355d71d7413054b015ba1",
+    "selection_basis": "full24157 validation among fixed186 top10; test not used",
+    "denoise_steps": 10,
+    "seed_rule": "sha256(9182:episode_id:original_anchor)",
+    "test_used": false,
+    "label": "feedback-derived binary proxy",
+    "robot_control": false
+  },
+  "paired": {
+    "tcp_position_rmse_m": {
+      "step500": 0.009190788340868741,
+      "selected": 0.006174247773209127,
+      "episodes_improved": 10
+    },
+    "tcp_final_position_error_m": {
+      "step500": 0.015136393062774476,
+      "selected": 0.010469501108117046,
+      "episodes_improved": 10
+    },
+    "tcp_rotation_mean_rad": {
+      "step500": 0.025424088716498365,
+      "selected": 0.014791540062358596,
+      "episodes_improved": 10
+    },
+    "binary_raw_mae": {
+      "step500": 0.13021315326448554,
+      "selected": 0.0181186072224047,
+      "episodes_improved": 10
+    }
+  },
+  "strata": {
+    "constant_closed": {
+      "windows": 59,
+      "accuracy": 0.9915254237288136
+    },
+    "constant_open": {
+      "windows": 119,
+      "accuracy": 1.0
+    },
+    "transition": {
+      "windows": 8,
+      "accuracy": 0.78125
+    }
+  }
+}

@@ -2,7 +2,7 @@
   {
     "file": "deployment/capture.py",
     "source_sha256": "86788022ab548d4a9ef426868fe40ada3f5c2f1070f57c2f9add244e9c23dfbe",
-    "export_sha256": "86788022ab548d4a9ef426868fe40ada3f5c2f1070f57c2f9add244e9c23dfbe"
+    "export_sha256": "5643fffd8fcce9568a684a43732761c6903bbe0c5307a55c75e8359856a089b5"
   },
   {
     "file": "deployment/observation.py",
@@ -12,22 +12,22 @@
   {
     "file": "deployment/policy_runtime.py",
     "source_sha256": "f1c749c6f5142985292f9e3d2a391ef5ad084cc643863a433b4335ffe5ab5ab6",
-    "export_sha256": "f1c749c6f5142985292f9e3d2a391ef5ad084cc643863a433b4335ffe5ab5ab6"
+    "export_sha256": "086e0d11880ad34248b25ffe89517ba6e64268e3f7cd6343a28f6770d2cd8f99"
   },
   {
     "file": "deployment/serve_policy.py",
     "source_sha256": "73d63bba03490bbccf2b048bb49d6b038ba31af5ee7e9dfec9b0e905b21c6324",
-    "export_sha256": "73d63bba03490bbccf2b048bb49d6b038ba31af5ee7e9dfec9b0e905b21c6324"
+    "export_sha256": "3a9d514deaf56da84b21316220a029d42cdec882f42d33d4501bbc88ac1e648b"
   },
   {
     "file": "deployment/run_sync_robot.py",
     "source_sha256": "ff7d4f503d89ebdf4d99dd800cb46e490d826f3c9a70daa782c5c247b8a09dde",
-    "export_sha256": "51b0654e60729560319ce707682a21538ccdf8f6553193f086cdbf9f74326e0a"
+    "export_sha256": "ed1ba02843a3bbc5d8b5d9c96f5fe0fea00b1e21976a822c0b5f09002ecb4c68"
   },
   {
     "file": "deployment/timed_actions.py",
     "source_sha256": "8d0cecd455d97ed3a93faddee10ba472e9b7d65e7e7d2fdd22204238f21a8456",
-    "export_sha256": "8d0cecd455d97ed3a93faddee10ba472e9b7d65e7e7d2fdd22204238f21a8456"
+    "export_sha256": "64eac9612d3cc40aca033ccf28f5e8f3c4fdc0a8044fcb0400e9d6893851b6b3"
   },
   {
     "file": "deployment/tool_frames.py",
@@ -42,76 +42,124 @@
   {
     "file": "deployment/check_sync_bridge.py",
     "source_sha256": "6d887a7bc7f872b2cc121cb052a96cb34855b8e0e9a4670acad5decd1a2d3f37",
-    "export_sha256": "6d887a7bc7f872b2cc121cb052a96cb34855b8e0e9a4670acad5decd1a2d3f37"
+    "export_sha256": "a4ba742700db572ad71b0364303a97760880d368fbc9540640fde0cac2423900"
   },
   {
     "file": "deployment/verify_scheduler.py",
     "source_sha256": "f23d9ab6c251006c5cc80d0f816f618b6b4fc13bb4e7f120e11053a8bc3f7d6b",
-    "export_sha256": "f23d9ab6c251006c5cc80d0f816f618b6b4fc13bb4e7f120e11053a8bc3f7d6b"
+    "export_sha256": "ff91049550a7a7bf8642195f3a7585d87b9f422a6e4aceb3bfcfd8c8b5006a71"
   },
   {
     "file": "training/vlm_expert_full_v2r1/adaptation.py",
     "source_sha256": "463423c02f696237c8526bece4926c075bc8e49957d0f39c82dd9b5e1fb4d6d7",
-    "export_sha256": "463423c02f696237c8526bece4926c075bc8e49957d0f39c82dd9b5e1fb4d6d7"
+    "checkpoint_snapshot": true,
+    "export_sha256": "d561b93b183fe7d457da61fa87b18ae7ea8a01872783084f2778bc412c673420"
   },
   {
     "file": "training/vlm_expert_full_v2r1/train.py",
     "source_sha256": "eecfed4bc694c1dc3b466f069eca9ed41da06feb21b5c39514333c00fdc548ca",
-    "export_sha256": "eecfed4bc694c1dc3b466f069eca9ed41da06feb21b5c39514333c00fdc548ca"
+    "checkpoint_snapshot": true,
+    "export_sha256": "fbc8c8ffaaba4a1df680f066947309dd7538cddaee3aef6760912364b3a5b15e"
   },
   {
     "file": "training/vlm_expert_full_v2r1/full_runtime.py",
     "source_sha256": "98adf53dcf3be0396b013e8742e5127c2ebd5b0cdd9439f6b0c591fa14599cdb",
-    "export_sha256": "98adf53dcf3be0396b013e8742e5127c2ebd5b0cdd9439f6b0c591fa14599cdb"
+    "checkpoint_snapshot": true,
+    "export_sha256": "ae6ddc66f5c2a5a4b01e393c3a5df89136cfe70c8acba52592e5ec198a32a4fc"
   },
   {
     "file": "training/vlm_expert_full_v2r1/full_state.py",
     "source_sha256": "6ddc9dd360ce3da2eeb56813dde99be64dcc5e887052b9d9b8cd44c05ba8f17e",
-    "export_sha256": "6ddc9dd360ce3da2eeb56813dde99be64dcc5e887052b9d9b8cd44c05ba8f17e"
+    "checkpoint_snapshot": true,
+    "export_sha256": "3607d1c7d4c72445c0423bc9c64aa39bb226521fcafd21b39930fac3b3872676"
   },
   {
     "file": "training/vlm_expert_full_v2r1/full_management.py",
     "source_sha256": "40ef739834c93f7afad3c6df7db2ca2a2aac858956ccfc930df3c28b9c584104",
-    "export_sha256": "40ef739834c93f7afad3c6df7db2ca2a2aac858956ccfc930df3c28b9c584104"
+    "checkpoint_snapshot": true,
+    "export_sha256": "bca2a0cc4faa4e9393da596ce66b718acb8d11e2db69d8b19e67a4304e78349e"
   },
   {
     "file": "training/vlm_expert_full_v2r1/evaluate.py",
     "source_sha256": "31fe45830e8f691a10cb0c218abd54ff2ccca0d866ea9e4547ef349ccc37aadd",
-    "export_sha256": "31fe45830e8f691a10cb0c218abd54ff2ccca0d866ea9e4547ef349ccc37aadd"
+    "checkpoint_snapshot": true,
+    "export_sha256": "cf71524fed7f62e78c0bea919a861808e0da1d884add3024192f5eb62dcce67c"
   },
   {
     "file": "training/vlm_expert_full_v2r1/test_scope.py",
     "source_sha256": "8c3de595f53ac6708dedef3875955d96552d22efee3e35ba5dd7509c1c06d8c8",
-    "export_sha256": "8c3de595f53ac6708dedef3875955d96552d22efee3e35ba5dd7509c1c06d8c8"
+    "checkpoint_snapshot": true,
+    "export_sha256": "79e74d5516107f107736cfe1ae4fe0e067673c56b2345b10ee197910f522cf9b"
   },
   {
     "file": "training/history_experiment/features.py",
     "source_sha256": "5b76b8bca7426f3c5135ea3e8d7e9eaf59afd0e903d6ef49cc5bc63bd41a2caf",
-    "export_sha256": "5b76b8bca7426f3c5135ea3e8d7e9eaf59afd0e903d6ef49cc5bc63bd41a2caf"
+    "checkpoint_snapshot": true,
+    "export_sha256": "660068dc600b823c71e5d9995219d38ccf07437ff02133ba17f8ab4d59a045f0"
   },
   {
     "file": "training/history_experiment/hist_runtime.py",
     "source_sha256": "fd928e5878ab0de933c9fd86a91a11a3424c50cf8938a36aa01bcdcded0de0a0",
-    "export_sha256": "fd928e5878ab0de933c9fd86a91a11a3424c50cf8938a36aa01bcdcded0de0a0"
+    "checkpoint_snapshot": true,
+    "export_sha256": "7e7c4cd6a6d843c72e72cd9ca8504204a06fa7a1dfb743990412b764f2af00f9"
   },
   {
     "file": "training/franka_training/lora.py",
     "source_sha256": "ba53827913fa29a4dbc17e4877daec14cd25f57a19982639c2b11d7b5d5e8009",
-    "export_sha256": "ba53827913fa29a4dbc17e4877daec14cd25f57a19982639c2b11d7b5d5e8009"
+    "checkpoint_snapshot": true,
+    "export_sha256": "f1576fb45fe73e0e78244d2d9bb0cac87b61e60b5a5ced747d4a2d8009a2f015"
   },
   {
     "file": "training/franka_training/model.py",
     "source_sha256": "958051cfa132dcc7f544b17560484ba0301cf80547d31712092b40062d06c766",
-    "export_sha256": "958051cfa132dcc7f544b17560484ba0301cf80547d31712092b40062d06c766"
+    "checkpoint_snapshot": true,
+    "export_sha256": "b04c08847096ed77388f96f1d76d108b12f795c62c6f52c4fbb2c26fa9994eca"
   },
   {
     "file": "training/data_adapter/core.py",
     "source_sha256": "691a26323124daf9878fd11fcc9da15c3f07cf5f2dfe80f125c8b1800ad0d696",
-    "export_sha256": "691a26323124daf9878fd11fcc9da15c3f07cf5f2dfe80f125c8b1800ad0d696"
+    "checkpoint_snapshot": true,
+    "export_sha256": "89df74cc40beba210650f7c460767f044909fe877f5469620cd9a40673da328c"
   },
   {
     "file": "docs/robot-interface.md",
     "source_sha256": "7468d7064e01b3275760aeb1bb01885fe1edb7a0175a77152337c56aa4a6f01f",
     "export_sha256": "0dafccf6621bca307c1229ece39e0d7d79fccded963286c7b3d24ee0e4802ee9"
+  },
+  {
+    "file": "training/binary_training_v1/binary_runtime.py",
+    "source_sha256": "b75975a2e1ac5263520afb7676f72919ca687c1ac985a5faec42a23a830841a3",
+    "checkpoint_snapshot": true,
+    "export_sha256": "85376ad7731a87ea2ed165b70637acc5a9266718551c77e13b795085917935cc"
+  },
+  {
+    "file": "training/data_adapter/official_interface.py",
+    "source_sha256": "50dfbcb9c977ee6c2d16a6ff53ae12f602f8071a624473cbf3537942c668cb04",
+    "checkpoint_snapshot": false,
+    "export_sha256": "0aaa2f3ae420e35549f8397f4c1661f131f4c6883c7cb086e4255b9d8c2b990d"
+  },
+  {
+    "file": "training/data_preparation/loader.py",
+    "source_sha256": "b586c046903df8487a4b9465b51c2862a3074272c268d9f37c64f00313dbc640",
+    "checkpoint_snapshot": true,
+    "export_sha256": "7f80b01f0b55dfdba2ad9e6c9a875e5868949ce18a8df0304ce322dd6a1828be"
+  },
+  {
+    "file": "training/formal_training/runtime.py",
+    "source_sha256": "1edfd5877d66f2b75bbf22224aab15da234447a4fa32f9a03cc4b2eecf09382f",
+    "checkpoint_snapshot": true,
+    "export_sha256": "37462f4f933b9db9677d38e6a89674737616b7d4767264365c49dd830794d700"
+  },
+  {
+    "file": "training/franka_training/bootstrap.py",
+    "source_sha256": "4c69c5434dddb0327b95d0c95f172aa9b8eb316f9041aa4ead785ed14be82c8c",
+    "checkpoint_snapshot": true,
+    "export_sha256": "b39ebefd7b40b91775f389a91a8e28fe9bf29344a44de91f7283ff6b937d251e"
+  },
+  {
+    "file": "training/franka_training/verify_base.py",
+    "source_sha256": "d254b427ea3e3944a222b66c127adb8d9fd15d4d6ced9e7feef5db9e8e42621d",
+    "checkpoint_snapshot": true,
+    "export_sha256": "b81ba2bbbc3859ea25dfd9f8caf8ce9fc442b13d7bc6f75aa8606d9598853973"
   }
 ]
